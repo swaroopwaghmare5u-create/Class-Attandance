@@ -64,7 +64,7 @@
       padding: 7px 10px; border-radius: 9px; cursor: pointer; font-size: 0.82rem; font-weight: 600;
     }
 
-    .wrap { max-width: 960px; margin: 18px auto; padding: 0 14px; }
+    .wrap { max-width: 980px; margin: 18px auto; padding: 0 14px; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
       padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow);
@@ -76,14 +76,14 @@
 
     /* Inputs & Buttons */
     .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-    input, textarea {
+    input, textarea, select {
       width: 100%; padding: 11px 13px; border: 1.5px solid var(--border); border-radius: 10px;
       font-size: 0.94rem; background: var(--surface-2); color: var(--ink); transition: border 0.2s;
     }
-    input:focus, textarea:focus { outline: none; border-color: var(--primary); }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--primary); }
     .btn {
-      border: none; border-radius: 10px; padding: 11px 16px; font-weight: 600; cursor: pointer;
-      font-size: 0.9rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: none; border-radius: 10px; padding: 10px 15px; font-weight: 600; cursor: pointer;
+      font-size: 0.88rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       text-decoration: none; transition: transform 0.1s, opacity 0.2s;
     }
     .btn:active { transform: scale(0.98); }
@@ -92,30 +92,33 @@
     .btn-green { background: #16a34a; color: #fff; }
     .btn-wa { background: #25D366; color: #052e16; font-weight: 700; }
     .btn-red { background: #dc2626; color: #fff; }
+    .btn-amber { background: #d97706; color: #fff; }
     .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--border); }
-    .btn-sm { padding: 7px 12px; font-size: 0.82rem; border-radius: 8px; }
+    .btn-outline.active-pill { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 8px; }
     .btn-full { width: 100%; }
 
     /* Stat Tiles */
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin: 14px 0; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 14px 0; }
     .stat {
       background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
       padding: 13px 10px; text-align: center;
     }
-    .stat-num { font-size: 1.45rem; font-weight: 800; line-height: 1.2; }
-    .stat-lbl { font-size: 0.77rem; color: var(--muted); margin-top: 4px; font-weight: 600; }
+    .stat-num { font-size: 1.4rem; font-weight: 800; line-height: 1.2; }
+    .stat-lbl { font-size: 0.76rem; color: var(--muted); margin-top: 4px; font-weight: 600; }
 
     /* Progress Bar */
     .prog-track { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 8px; }
     .prog-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
 
     /* Banners & Badges */
-    .banner { padding: 13px 15px; border-radius: 12px; margin: 10px 0; border-left: 5px solid; font-size: 0.93rem; }
+    .banner { padding: 12px 14px; border-radius: 12px; margin: 10px 0; border-left: 5px solid; font-size: 0.92rem; }
     .b-green { background: var(--green-bg); border-color: var(--green); }
     .b-red { background: var(--red-bg); border-color: var(--red); }
     .b-amber { background: var(--amber-bg); border-color: var(--amber); }
+    .b-info { background: var(--surface-2); border-color: var(--primary); }
 
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
     .bg-green { background: var(--green-bg); color: var(--green); }
     .bg-red { background: var(--red-bg); color: var(--red); }
     .bg-gray { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
@@ -126,17 +129,19 @@
     }
     .absent-preview {
       background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
-      padding: 12px; font-size: 0.87rem; white-space: pre-wrap; max-height: 180px; overflow-y: auto;
+      padding: 12px; font-size: 0.86rem; white-space: pre-wrap; max-height: 170px; overflow-y: auto;
       margin: 10px 0; line-height: 1.45;
     }
 
-    /* Subtabs */
+    /* Subtabs & Filter Bar */
     .subtabs { display: flex; gap: 7px; overflow-x: auto; margin-bottom: 14px; padding-bottom: 4px; }
     .subtab {
       border: 1.5px solid var(--border); background: var(--surface); color: var(--muted);
       padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 0.84rem; cursor: pointer; white-space: nowrap;
     }
     .subtab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
 
     /* Quick Chips */
     .chips { display: flex; gap: 7px; flex-wrap: wrap; margin: 8px 0 10px; }
@@ -148,13 +153,27 @@
 
     /* Tables */
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { background: var(--surface-2); color: var(--muted); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.3px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: var(--surface-2); color: var(--muted); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.3px; }
 
-    /* QR Scanner & Cards */
+    /* QR Scanner & Live Scan Log */
     #qr-reader { width: 100%; max-width: 400px; margin: 0 auto; border-radius: 14px; overflow: hidden; }
     .scan-box { max-width: 400px; margin: 12px auto; text-align: center; padding: 12px; border-radius: 10px; font-weight: 700; background: var(--surface-2); border: 1px solid var(--border); }
+    .scan-log-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 9px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border);
+      margin-bottom: 7px; font-size: 0.86rem;
+    }
+
+    /* Student Own QR Pass Box */
+    .student-qr-box {
+      text-align: center; padding: 16px; border: 1.5px dashed var(--primary); border-radius: 14px;
+      background: #ffffff; color: #0f172a; margin-top: 12px;
+    }
+    .student-qr-box img { width: 170px; height: 170px; margin: 8px auto; display: block; }
+
+    /* Printable QR Cards Grid */
     .qr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; }
     .qr-card { border: 1.5px dashed #94a3b8; border-radius: 12px; padding: 12px; text-align: center; background: #fff; color: #0f172a; page-break-inside: avoid; }
     .qr-card img { width: 125px; height: 125px; display: block; margin: 6px auto; }
@@ -167,7 +186,7 @@
     #toast.show { opacity: 1; }
 
     @media print {
-      .topbar, .no-print, #parentView, #adminLogin, .subtabs, #aTabScan, #aTabList, #aTabReport, #aTabManage, #absentShareBox { display: none !important; }
+      .topbar, .no-print, #profLogin, .subtabs, #pTabScan, #pTabList, #pTabReport, #pTabManage, #absentShareBox { display: none !important; }
       body { background: #fff !important; color: #000 !important; }
       .card { border: none; box-shadow: none; padding: 0; }
       .qr-grid { grid-template-columns: repeat(3, 1fr); }
@@ -182,7 +201,7 @@
     <button class="theme-btn" id="themeToggle" onclick="toggleTheme()">Dark</button>
     <div class="tabs">
       <button class="tab-btn active" id="btnParent" onclick="switchMode('parent')">Student / Parent</button>
-      <button class="tab-btn" id="btnAdmin" onclick="switchMode('admin')">Admin / Sir</button>
+      <button class="tab-btn" id="btnProf" onclick="switchMode('prof')">Professor</button>
     </div>
   </div>
 </div>
@@ -191,12 +210,12 @@
 
   <!-- ================= STUDENT / PARENT VIEW ================= -->
   <div id="parentView">
-    <div class="card" id="parentLogin">
+    <div class="card no-print" id="parentLogin">
       <h2>Check Student Attendance</h2>
       <p class="muted">Enter Student Name and Roll Number to view live daily, weekly, and monthly attendance.</p>
       <div class="row">
-        <div style="flex:2; min-width:170px;"><input id="pName" placeholder="Student Name (e.g., Aarav)" /></div>
-        <div style="flex:1; min-width:120px;"><input id="pRoll" placeholder="Roll No (e.g., 1)" /></div>
+        <div style="flex:2; min-width:170px;"><input id="pName" placeholder="Student Name (e.g., Diya)" /></div>
+        <div style="flex:1; min-width:120px;"><input id="pRoll" placeholder="Roll No (e.g., 2)" /></div>
       </div>
       <button class="btn btn-primary btn-full" onclick="checkParentAttendance()">Check Live Attendance</button>
     </div>
@@ -208,14 +227,23 @@
             <h2 id="pTitle" style="margin-bottom:2px;"></h2>
             <div class="muted" id="pSub"></div>
           </div>
-          <div style="display:flex; gap:6px;">
+          <div class="no-print" style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="toggleStudentQR()">My QR Pass</button>
+            <button class="btn btn-outline btn-sm" onclick="window.print()">Print Report</button>
             <button class="btn btn-outline btn-sm" onclick="checkParentAttendance(true)">Refresh</button>
             <button class="btn btn-outline btn-sm" onclick="resetParent()">Switch Student</button>
           </div>
         </div>
 
+        <!-- Digital QR Pass (If student forgot physical card) -->
+        <div id="studentQrBox" class="student-qr-box hidden no-print">
+          <div style="font-size:0.78rem; font-weight:700; color:#4f46e5;">SHOW THIS QR TO PROFESSOR FOR SCANNING</div>
+          <img id="studentQrImg" src="" alt="Student QR Pass" />
+          <div id="studentQrLabel" style="font-weight:700; font-size:0.95rem;"></div>
+        </div>
+
         <div id="pTodayBox"></div>
-        <div id="pWarnBox" class="hidden banner b-amber"></div>
+        <div id="pAdvisorBox" class="hidden banner"></div>
 
         <div class="stats">
           <div class="stat">
@@ -239,7 +267,7 @@
       </div>
 
       <!-- STUDENT REASON OF ABSENT CARD -->
-      <div id="pReasonBox" class="card hidden">
+      <div id="pReasonBox" class="card hidden no-print">
         <h3>Student Reason of Absent</h3>
         <p class="muted" id="pReasonDateText"></p>
         <div class="chips">
@@ -253,7 +281,7 @@
       </div>
 
       <!-- STUDENT WHATSAPP NUMBER UPDATE CARD -->
-      <div class="card">
+      <div class="card no-print">
         <h3>Student / Parent WhatsApp Number</h3>
         <p class="muted" id="pPhoneStatus">Save your 10-digit WhatsApp number so your professor can send attendance updates.</p>
         <div class="row" style="margin-bottom:0;">
@@ -262,11 +290,24 @@
         </div>
       </div>
 
+      <!-- DATE-WISE ATTENDANCE RECORD WITH FILTERS -->
       <div class="card">
-        <h3>Date-Wise Attendance Record</h3>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h3 style="margin:0;">Date-Wise Attendance Record</h3>
+          <div class="no-print" style="display:flex; gap:6px; flex-wrap:wrap;">
+            <select id="pMonthFilter" style="width:auto; padding:6px 10px; font-size:0.82rem;" onchange="renderParentHistory()">
+              <option value="all">All Months</option>
+            </select>
+            <select id="pStatusFilter" style="width:auto; padding:6px 10px; font-size:0.82rem;" onchange="renderParentHistory()">
+              <option value="all">All Status</option>
+              <option value="Present">Present Only</option>
+              <option value="Absent">Absent Only</option>
+            </select>
+          </div>
+        </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Date</th><th>Status</th><th>Time</th><th>Student Reason of Absent</th></tr></thead>
+            <thead><tr><th>Date</th><th>Status</th><th>Time (12-Hr)</th><th>Student Reason of Absent</th></tr></thead>
             <tbody id="pHistory"></tbody>
           </table>
         </div>
@@ -274,36 +315,39 @@
     </div>
   </div>
 
-  <!-- ================= ADMIN / PROFESSOR VIEW ================= -->
-  <div id="adminView" class="hidden">
-    <div class="card" id="adminLogin">
-      <h2>Admin / Professor Login</h2>
-      <p class="muted">Enter Admin PIN to scan QR codes, share absent lists on WhatsApp, manage students, and export Excel.</p>
+  <!-- ================= PROFESSOR VIEW ================= -->
+  <div id="profView" class="hidden">
+    <div class="card" id="profLogin">
+      <h2>Professor Login</h2>
+      <p class="muted">Enter Professor PIN to scan student QR codes, share absent lists on WhatsApp, manage students, and export Excel.</p>
       <div class="row">
-        <input id="aPin" type="password" inputmode="numeric" placeholder="Enter Admin PIN" style="flex:1;" />
-        <button class="btn btn-primary" onclick="loginAdmin()">Unlock Dashboard</button>
+        <input id="profPinInput" type="password" inputmode="numeric" placeholder="Enter Professor PIN" style="flex:1;" />
+        <button class="btn btn-primary" onclick="loginProf()">Unlock Professor Panel</button>
       </div>
     </div>
 
-    <div id="adminDash" class="hidden">
+    <div id="profDash" class="hidden">
       <!-- TOP SUMMARY BAR -->
       <div class="card no-print">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <div style="display:flex; align-items:center; gap:8px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <strong>Date:</strong>
-            <input type="date" id="aDate" style="width:auto; padding:7px 10px;" onchange="loadAdmin()" />
+            <input type="date" id="profDate" style="width:auto; padding:7px 10px;" onchange="loadProf()" />
+            <span class="muted" id="lastSyncTime" style="font-size:0.78rem;"></span>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" id="btnAutoSync" onclick="toggleAutoSync()">Auto-Sync: OFF</button>
             <button class="btn btn-green btn-sm" onclick="downloadExcel()">Download Excel (.xlsx)</button>
-            <button class="btn btn-outline btn-sm" onclick="loadAdmin()">Sync</button>
-            <button class="btn btn-outline btn-sm" onclick="logoutAdmin()">Lock</button>
+            <button class="btn btn-outline btn-sm" onclick="loadProf()">Sync Now</button>
+            <button class="btn btn-outline btn-sm" onclick="logoutProf()">Lock</button>
           </div>
         </div>
         <div class="stats" style="margin-bottom:0;">
-          <div class="stat"><div class="stat-num" id="aTotal">0</div><div class="stat-lbl">Students</div></div>
-          <div class="stat"><div class="stat-num" style="color:var(--green);" id="aPresent">0</div><div class="stat-lbl">Present</div></div>
-          <div class="stat"><div class="stat-num" style="color:var(--red);" id="aAbsent">0</div><div class="stat-lbl">Absent</div></div>
-          <div class="stat"><div class="stat-num" style="color:var(--amber);" id="aDefaulters">0</div><div class="stat-lbl">Below 75%</div></div>
+          <div class="stat"><div class="stat-num" id="sTotal">0</div><div class="stat-lbl">Total Students</div></div>
+          <div class="stat"><div class="stat-num" style="color:var(--green);" id="sPresent">0</div><div class="stat-lbl">Present Today</div></div>
+          <div class="stat"><div class="stat-num" style="color:var(--red);" id="sAbsent">0</div><div class="stat-lbl">Absent Today</div></div>
+          <div class="stat"><div class="stat-num" style="color:var(--primary);" id="sClassAvg">0%</div><div class="stat-lbl">Class Average</div></div>
+          <div class="stat"><div class="stat-num" style="color:var(--amber);" id="sDefaulters">0</div><div class="stat-lbl">Below 75%</div></div>
         </div>
       </div>
 
@@ -322,62 +366,84 @@
         <div id="absentPreview" class="absent-preview">No absent students marked for this date yet.</div>
       </div>
 
-      <!-- ADMIN SUB-TABS -->
+      <!-- PROFESSOR SUB-TABS -->
       <div class="subtabs no-print">
-        <button class="subtab active" onclick="openAdminTab('list', this)">1. Roll Call &amp; Reasons</button>
-        <button class="subtab" onclick="openAdminTab('scan', this)">2. QR Scanner</button>
-        <button class="subtab" onclick="openAdminTab('report', this)">3. Week &amp; Month Report</button>
-        <button class="subtab" onclick="openAdminTab('manage', this)">4. Add / Remove Students</button>
-        <button class="subtab" onclick="openAdminTab('qr', this)">5. Print QR Cards</button>
+        <button class="subtab active" onclick="openProfTab('list', this)">1. Roll Call &amp; Reasons</button>
+        <button class="subtab" onclick="openProfTab('scan', this)">2. QR Scanner &amp; Scan Times</button>
+        <button class="subtab" onclick="openProfTab('report', this)">3. Week, Month &amp; 75% Report</button>
+        <button class="subtab" onclick="openProfTab('manage', this)">4. Add / Remove Students</button>
+        <button class="subtab" onclick="openProfTab('qr', this)">5. Print QR Cards</button>
       </div>
 
       <!-- TAB 1: ROLL CALL & REASONS -->
-      <div id="aTabList" class="card">
+      <div id="pTabList" class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
           <h2 style="margin:0;">Daily Roll Call &amp; Student Reasons</h2>
-          <button class="btn btn-red btn-sm" onclick="markRemainingAbsent()">Mark Unmarked Absent</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-green btn-sm" onclick="markAllUnmarked('Present')">Mark Unmarked Present</button>
+            <button class="btn btn-red btn-sm" onclick="markRemainingAbsent()">Mark Unmarked Absent</button>
+          </div>
         </div>
-        <input id="aSearch" placeholder="Search roll number or student name..." style="margin-bottom:10px;" oninput="renderList()" />
+
+        <div class="pill-row">
+          <button class="btn btn-outline btn-sm active-pill" id="rf-all" onclick="setRollFilter('all')">All</button>
+          <button class="btn btn-outline btn-sm" id="rf-present" onclick="setRollFilter('Present')">Present</button>
+          <button class="btn btn-outline btn-sm" id="rf-absent" onclick="setRollFilter('Absent')">Absent</button>
+          <button class="btn btn-outline btn-sm" id="rf-unmarked" onclick="setRollFilter('Unmarked')">Not Marked</button>
+          <button class="btn btn-outline btn-sm" id="rf-reason" onclick="setRollFilter('Reason')">Has Reason</button>
+        </div>
+
+        <input id="profSearch" placeholder="Search roll number or student name..." style="margin-bottom:10px;" oninput="renderList()" />
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Roll</th><th>Student</th><th>Status</th><th>Mark</th><th>Student Reason of Absent / Alert</th></tr></thead>
-            <tbody id="aListBody"></tbody>
+            <thead><tr><th>Roll</th><th>Student</th><th>Status</th><th>Time (12-Hr)</th><th>Mark</th><th>Student Reason of Absent / Alert</th></tr></thead>
+            <tbody id="profListBody"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- TAB 2: QR SCANNER -->
-      <div id="aTabScan" class="card hidden">
+      <!-- TAB 2: QR SCANNER + LIVE SCAN TIME LOG -->
+      <div id="pTabScan" class="card hidden">
         <h2>QR Attendance Scanner</h2>
-        <p class="muted">Point rear camera at student QR card to mark Present automatically in the Master Google Sheet.</p>
+        <p class="muted">Point camera at student QR card (or student's phone QR pass). Exact 12-hour scan time is recorded live on the website and Master Sheet.</p>
         <div id="qr-reader"></div>
         <div id="scanMsg" class="scan-box">Camera stopped. Tap Start Scanner below.</div>
         <div class="row" style="justify-content:center;">
           <button class="btn btn-primary" id="btnStart" onclick="startScan()">Start Camera Scanner</button>
           <button class="btn btn-outline hidden" id="btnStop" onclick="stopScan()">Stop Camera</button>
         </div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;" />
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h3 style="margin:0;">Recorded QR Scans Today (<span id="scanLogCount">0</span>)</h3>
+          <button class="btn btn-red btn-sm" onclick="markRemainingAbsent()">Finish &amp; Mark Remaining Absent</button>
+        </div>
+        <div id="scanLogList">
+          <div class="muted">Scanned students and their exact 12-hour scan times will appear here automatically.</div>
+        </div>
       </div>
 
       <!-- TAB 3: WEEKLY & MONTHLY REPORT -->
-      <div id="aTabReport" class="card hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <h2 style="margin:0;">Weekly, Monthly &amp; 75% Report</h2>
-          <div style="display:flex; gap:6px;">
+      <div id="pTabReport" class="card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <h2 style="margin:0;">Weekly, Monthly &amp; 75% Defaulter Report</h2>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button class="btn btn-outline btn-sm" onclick="setReportFilter('all')">All</button>
             <button class="btn btn-red btn-sm" onclick="setReportFilter('defaulter')">Below 75%</button>
             <button class="btn btn-green btn-sm" onclick="setReportFilter('safe')">75%+</button>
+            <a id="btnShareDefaultersWA" href="#" target="_blank" class="btn btn-wa btn-sm">Share Defaulters on WhatsApp</a>
           </div>
         </div>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Roll</th><th>Name</th><th>This Week</th><th>This Month</th><th>Overall</th><th>%</th></tr></thead>
-            <tbody id="aReportBody"></tbody>
+            <tbody id="profReportBody"></tbody>
           </table>
         </div>
       </div>
 
       <!-- TAB 4: ADD / REMOVE STUDENTS -->
-      <div id="aTabManage" class="card hidden">
+      <div id="pTabManage" class="card hidden">
         <h2>Add New Student</h2>
         <p class="muted">New students are saved directly to your Google Master Sheet with an automatic QR code.</p>
         <div class="row">
@@ -397,7 +463,7 @@
       </div>
 
       <!-- TAB 5: PRINTABLE QR CARDS -->
-      <div id="aTabQr" class="card hidden">
+      <div id="pTabQr" class="card hidden">
         <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
           <h2 style="margin:0;">Printable Student QR Cards</h2>
           <button class="btn btn-primary btn-sm" onclick="window.print()">Print / Save PDF</button>
@@ -414,10 +480,49 @@
   // Connected Google Apps Script Master Sheet API
   const API_URL = "https://script.google.com/macros/s/AKfycbzE5Lj7tVaFQKWlq1cx3Qs5naanI-j7d_ZGahds69NThKaJWBMFRNdhJ9EFUTYNnJcQPQ/exec";
 
-  let adminPin = "", adminState = null, scanner = null;
-  let reportFilter = "all", lastScan = { roll: "", time: 0 };
-  let savedParent = { name: "", rollNo: "" }, activeReasonDate = "";
+  let profPin = "", profState = null, scanner = null;
+  let rollFilter = "all", reportFilter = "all";
+  let lastScan = { roll: "", time: 0 };
+  let sessionScanLog = [];
+  let autoSyncTimer = null;
+
+  let savedParent = { name: "", rollNo: "" }, parentDataCache = null, activeReasonDate = "";
   let currentAbsentGroupMessage = "";
+
+  // ================= 12-HOUR TIME & DATE FORMATTERS =================
+  function formatTime12h(raw) {
+    const s = String(raw || "").trim();
+    if (!s || s === "—") return "—";
+    const ampmMatch = s.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)$/i);
+    if (ampmMatch) {
+      const h = String(parseInt(ampmMatch[1], 10)).padStart(2, "0");
+      const sec = ampmMatch[3] ? `:${ampmMatch[3]}` : "";
+      return `${h}:${ampmMatch[2]}${sec} ${ampmMatch[4].toUpperCase()}`;
+    }
+    const m24 = s.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+    if (m24) {
+      let h = parseInt(m24[1], 10);
+      const sec = m24[3] ? `:${m24[3]}` : "";
+      const suffix = h >= 12 ? "PM" : "AM";
+      h = h % 12;
+      if (h === 0) h = 12;
+      return `${String(h).padStart(2, "0")}:${m24[2]}${sec} ${suffix}`;
+    }
+    return s;
+  }
+
+  function getNow12h() {
+    return new Date().toLocaleTimeString("en-IN", {
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
+    }).toUpperCase();
+  }
+
+  function formatDateNice(iso) {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || "";
+    const [y, m, d] = iso.split("-").map(Number);
+    const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    return `${String(d).padStart(2,"0")} ${months[m - 1]} ${y}`;
+  }
 
   // ================= THEME (AMOLED DARK / LIGHT) =================
   function applyTheme(theme) {
@@ -486,12 +591,16 @@
   function switchMode(m) {
     stopScan();
     document.getElementById("parentView").classList.toggle("hidden", m !== "parent");
-    document.getElementById("adminView").classList.toggle("hidden", m !== "admin");
+    document.getElementById("profView").classList.toggle("hidden", m !== "prof");
     document.getElementById("btnParent").classList.toggle("active", m === "parent");
-    document.getElementById("btnAdmin").classList.toggle("active", m === "admin");
+    document.getElementById("btnProf").classList.toggle("active", m === "prof");
   }
 
   // ================= STUDENT / PARENT PORTAL =================
+  function toggleStudentQR() {
+    document.getElementById("studentQrBox").classList.toggle("hidden");
+  }
+
   async function checkParentAttendance(silent = false) {
     const name = document.getElementById("pName").value.trim();
     const rollNo = document.getElementById("pRoll").value.trim();
@@ -502,6 +611,7 @@
       const data = await apiGet({ action: "parentLookup", name, rollNo });
       if (!data.ok) return toast(data.error || "Student not found");
 
+      parentDataCache = data;
       savedParent = { name, rollNo };
       localStorage.setItem("parent_info", JSON.stringify(savedParent));
 
@@ -509,6 +619,12 @@
       document.getElementById("parentDash").classList.remove("hidden");
       document.getElementById("pTitle").textContent = data.student.name;
       document.getElementById("pSub").textContent = `Roll No: ${data.student.rollNo}`;
+
+      // Prepare Student's Own Digital QR Pass
+      document.getElementById("studentQrImg").src =
+        `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(data.student.rollNo)}`;
+      document.getElementById("studentQrLabel").textContent =
+        `${data.student.name} (Roll No: ${data.student.rollNo})`;
 
       // Saved WhatsApp Number
       document.getElementById("pPhoneInput").value = data.student.phone || "";
@@ -526,56 +642,93 @@
       fill.style.width = `${Math.min(data.stats.percentage, 100)}%`;
       fill.style.background = data.stats.percentage >= 75 ? "var(--green)" : "var(--red)";
 
-      const warn = document.getElementById("pWarnBox");
-      if (data.stats.total > 0 && data.stats.percentage < 75) {
-        warn.classList.remove("hidden");
-        warn.innerHTML = `<strong>Attendance Alert:</strong> Current attendance (${data.stats.percentage}%) is below the 75% requirement.`;
+      // Smart 75% Attendance Advisor
+      const adv = document.getElementById("pAdvisorBox");
+      if (data.stats.total > 0) {
+        adv.classList.remove("hidden");
+        if (data.stats.percentage < 75) {
+          const needed = Math.max(1, Math.ceil(3 * data.stats.total - 4 * data.stats.present));
+          adv.className = "banner b-amber";
+          adv.innerHTML = `<strong>75% Alert:</strong> Attendance is below 75%. Attend the next <strong>${needed} consecutive day(s)</strong> to reach 75%.`;
+        } else {
+          const canMiss = Math.floor((4 * data.stats.present - 3 * data.stats.total) / 3);
+          adv.className = "banner b-info";
+          adv.innerHTML = canMiss > 0
+            ? `<strong>Safe Zone (75%+):</strong> Great record! Even if you miss <strong>${canMiss} day(s)</strong>, attendance stays at 75% or above.`
+            : `<strong>Borderline 75%:</strong> You are right on the 75% mark — attend the next lecture to stay eligible.`;
+        }
       } else {
-        warn.classList.add("hidden");
+        adv.classList.add("hidden");
       }
 
-      // Today's Status Banner
+      // Today's Status Banner (12-Hr Time)
       const box = document.getElementById("pTodayBox");
+      const niceToday = formatDateNice(data.today);
       if (!data.todayRecord) {
-        box.innerHTML = `<div class="banner" style="background:var(--surface-2); border-color:var(--muted);"><strong>Today (${esc(data.today)}):</strong> Attendance not marked yet.</div>`;
+        box.innerHTML = `<div class="banner" style="background:var(--surface-2); border-color:var(--muted);"><strong>Today (${esc(niceToday)}):</strong> Attendance not marked yet.</div>`;
       } else if (data.todayRecord.status === "Present") {
-        box.innerHTML = `<div class="banner b-green"><strong>Today (${esc(data.today)}): PRESENT</strong> — Marked at ${esc(data.todayRecord.time)}</div>`;
+        box.innerHTML = `<div class="banner b-green"><strong>Today (${esc(niceToday)}): PRESENT</strong> — Marked at <strong>${esc(formatTime12h(data.todayRecord.time))}</strong></div>`;
       } else {
-        box.innerHTML = `<div class="banner b-red"><strong>Today (${esc(data.today)}): ABSENT</strong> — Please submit Student Reason of Absent below.</div>`;
+        box.innerHTML = `<div class="banner b-red"><strong>Today (${esc(niceToday)}): ABSENT</strong> — Marked at ${esc(formatTime12h(data.todayRecord.time))}. Please submit Student Reason of Absent below.</div>`;
       }
 
       // Student Reason of Absent Box
       const pendingAbs = (data.todayRecord && data.todayRecord.status === "Absent")
         ? data.todayRecord
-        : data.history.find(h => h.status === "Absent" && !h.studentReason);
+        : data.history.find(h => h.status === "Absent" && !(h.studentReason || h.parentReason));
 
       const rBox = document.getElementById("pReasonBox");
       if (pendingAbs) {
+        const existingReason = pendingAbs.studentReason || pendingAbs.parentReason || "";
         activeReasonDate = pendingAbs.date;
         rBox.classList.remove("hidden");
-        document.getElementById("pReasonDateText").textContent = pendingAbs.studentReason
-          ? `Saved reason for ${pendingAbs.date}: "${pendingAbs.studentReason}". Edit below if needed:`
-          : `Enter Student Reason of Absent for ${pendingAbs.date}:`;
-        document.getElementById("pReasonInput").value = pendingAbs.studentReason || "";
+        document.getElementById("pReasonDateText").textContent = existingReason
+          ? `Saved reason for ${formatDateNice(pendingAbs.date)}: "${existingReason}". Edit below if needed:`
+          : `Enter Student Reason of Absent for ${formatDateNice(pendingAbs.date)}:`;
+        document.getElementById("pReasonInput").value = existingReason;
       } else {
         rBox.classList.add("hidden");
       }
 
-      const tbody = document.getElementById("pHistory");
-      tbody.innerHTML = data.history.length
-        ? data.history.map(h => `
-            <tr>
-              <td>${esc(h.date)}</td>
-              <td><span class="badge ${h.status === "Present" ? "bg-green" : "bg-red"}">${esc(h.status)}</span></td>
-              <td>${esc(h.time)}</td>
-              <td>${h.studentReason ? esc(h.studentReason) : "—"}</td>
-            </tr>`).join("")
-        : `<tr><td colspan="4" class="muted">No attendance records yet.</td></tr>`;
+      // Populate Month Filter dropdown
+      const monthsSet = [...new Set(data.history.map(h => h.date.slice(0, 7)))];
+      const mf = document.getElementById("pMonthFilter");
+      const prevVal = mf.value;
+      mf.innerHTML = `<option value="all">All Months</option>` +
+        monthsSet.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join("");
+      if (monthsSet.includes(prevVal)) mf.value = prevVal;
 
+      renderParentHistory();
       if (!silent) toast("Synced live");
     } catch (e) {
       toast("Connection error. Check Apps Script deployment.");
     }
+  }
+
+  function renderParentHistory() {
+    if (!parentDataCache) return;
+    const mFilter = document.getElementById("pMonthFilter").value;
+    const sFilter = document.getElementById("pStatusFilter").value;
+
+    const filtered = parentDataCache.history.filter(h => {
+      if (mFilter !== "all" && !h.date.startsWith(mFilter)) return false;
+      if (sFilter !== "all" && h.status !== sFilter) return false;
+      return true;
+    });
+
+    const tbody = document.getElementById("pHistory");
+    tbody.innerHTML = filtered.length
+      ? filtered.map(h => {
+          const reason = h.studentReason || h.parentReason || "";
+          return `
+            <tr>
+              <td>${esc(formatDateNice(h.date))}</td>
+              <td><span class="badge ${h.status === "Present" ? "bg-green" : "bg-red"}">${esc(h.status)}</span></td>
+              <td style="white-space:nowrap; font-weight:600;">${esc(formatTime12h(h.time))}</td>
+              <td>${reason ? esc(reason) : "—"}</td>
+            </tr>`;
+        }).join("")
+      : `<tr><td colspan="4" class="muted">No attendance records match this filter.</td></tr>`;
   }
 
   function setReason(txt) { document.getElementById("pReasonInput").value = txt; }
@@ -602,63 +755,90 @@
 
   function resetParent() {
     localStorage.removeItem("parent_info");
+    document.getElementById("studentQrBox").classList.add("hidden");
     document.getElementById("parentDash").classList.add("hidden");
     document.getElementById("parentLogin").classList.remove("hidden");
   }
 
-  // ================= ADMIN / PROFESSOR LOGIC =================
-  async function loginAdmin() {
-    const pin = document.getElementById("aPin").value.trim();
-    if (!pin) return toast("Enter Admin PIN");
-    adminPin = pin;
-    if (await loadAdmin()) {
-      document.getElementById("adminLogin").classList.add("hidden");
-      document.getElementById("adminDash").classList.remove("hidden");
+  // ================= PROFESSOR LOGIC =================
+  async function loginProf() {
+    const pin = document.getElementById("profPinInput").value.trim();
+    if (!pin) return toast("Enter Professor PIN");
+    profPin = pin;
+    if (await loadProf()) {
+      document.getElementById("profLogin").classList.add("hidden");
+      document.getElementById("profDash").classList.remove("hidden");
     }
   }
 
-  function logoutAdmin() {
+  function logoutProf() {
     stopScan();
-    adminPin = "";
-    adminState = null;
-    document.getElementById("adminDash").classList.add("hidden");
-    document.getElementById("adminLogin").classList.remove("hidden");
+    if (autoSyncTimer) toggleAutoSync();
+    profPin = "";
+    profState = null;
+    sessionScanLog = [];
+    document.getElementById("profDash").classList.add("hidden");
+    document.getElementById("profLogin").classList.remove("hidden");
   }
 
-  async function loadAdmin() {
-    const date = document.getElementById("aDate").value;
-    toast("Syncing Master Sheet...");
+  function toggleAutoSync() {
+    const btn = document.getElementById("btnAutoSync");
+    if (autoSyncTimer) {
+      clearInterval(autoSyncTimer);
+      autoSyncTimer = null;
+      btn.textContent = "Auto-Sync: OFF";
+      btn.classList.remove("active-pill");
+      toast("Auto-Sync turned OFF");
+    } else {
+      autoSyncTimer = setInterval(() => { if (profPin) loadProf(true); }, 30000);
+      btn.textContent = "Auto-Sync: ON (30s)";
+      btn.classList.add("active-pill");
+      toast("Auto-Sync ON (every 30s)");
+    }
+  }
+
+  async function loadProf(silent = false) {
+    const date = document.getElementById("profDate").value;
+    if (!silent) toast("Syncing Master Sheet...");
     try {
-      const data = await apiGet({ action: "adminData", pin: adminPin, date });
-      if (!data.ok) { toast(data.error || "Wrong PIN"); return false; }
-      adminState = data;
-      document.getElementById("aDate").value = data.date;
-      updateAdminUI();
-      toast("Synced live");
+      const data = await apiGet({ action: "adminData", pin: profPin, date });
+      if (!data.ok) { toast(data.error || "Wrong Professor PIN"); return false; }
+      profState = data;
+      document.getElementById("profDate").value = data.date;
+      document.getElementById("lastSyncTime").textContent = `Synced: ${getNow12h()}`;
+      updateProfUI();
+      if (!silent) toast("Synced live");
       return true;
     } catch (e) {
-      toast("Connection error. Check Apps Script deployment.");
+      if (!silent) toast("Connection error. Check Apps Script deployment.");
       return false;
     }
   }
 
-  function updateAdminUI() {
-    const total = adminState.students.length;
+  function updateProfUI() {
+    const total = profState.students.length;
     let p = 0, a = 0;
-    Object.values(adminState.dayRecords).forEach(r => {
+    Object.values(profState.dayRecords).forEach(r => {
       if (r.status === "Present") p++;
       if (r.status === "Absent") a++;
     });
-    const def = adminState.analytics.filter(x => x.total > 0 && x.percentage < 75).length;
 
-    document.getElementById("aTotal").textContent = total;
-    document.getElementById("aPresent").textContent = p;
-    document.getElementById("aAbsent").textContent = a;
-    document.getElementById("aDefaulters").textContent = def;
+    const withData = profState.analytics.filter(x => x.total > 0);
+    const avgPct = withData.length
+      ? Math.round((withData.reduce((sum, x) => sum + x.percentage, 0) / withData.length) * 10) / 10
+      : 0;
+    const def = withData.filter(x => x.percentage < 75).length;
+
+    document.getElementById("sTotal").textContent = total;
+    document.getElementById("sPresent").textContent = p;
+    document.getElementById("sAbsent").textContent = a;
+    document.getElementById("sClassAvg").textContent = `${avgPct}%`;
+    document.getElementById("sDefaulters").textContent = def;
     document.getElementById("manageCount").textContent = total;
 
     renderAbsentGroupBox(p, a);
     renderList();
+    renderScanLog();
     renderReport();
     renderManage();
     renderQRs();
@@ -666,8 +846,8 @@
 
   // --- TOP ABSENT STUDENTS LIST FOR PARENTS WHATSAPP GROUP ---
   function renderAbsentGroupBox(presentCount, absentCount) {
-    const absentStudents = adminState.students.filter(s => {
-      const r = adminState.dayRecords[s.rollNo];
+    const absentStudents = profState.students.filter(s => {
+      const r = profState.dayRecords[s.rollNo];
       return r && r.status === "Absent";
     });
 
@@ -679,21 +859,22 @@
     titleEl.textContent = `Absent Students List (${absentStudents.length}) — Share to Parents Group`;
 
     if (absentStudents.length === 0) {
-      currentAbsentGroupMessage = `Daily Attendance Report (${adminState.date})\nPresent: ${presentCount} | Absent: 0\nAll marked students are present today.`;
-      previewEl.textContent = "No absent students marked for " + adminState.date + " yet.";
+      currentAbsentGroupMessage = `Daily Attendance Report (${formatDateNice(profState.date)})\nPresent: ${presentCount} | Absent: 0\nAll marked students are present today.`;
+      previewEl.textContent = `No absent students marked for ${formatDateNice(profState.date)} yet.`;
       waBtn.href = `https://wa.me/?text=${encodeURIComponent(currentAbsentGroupMessage)}`;
       return;
     }
 
     const lines = absentStudents.map((s, idx) => {
-      const rec = adminState.dayRecords[s.rollNo];
-      const reasonTag = rec && rec.studentReason ? ` (Reason: ${rec.studentReason})` : "";
+      const rec = profState.dayRecords[s.rollNo];
+      const reason = rec ? (rec.studentReason || rec.parentReason || "") : "";
+      const reasonTag = reason ? ` (Reason: ${reason})` : "";
       return `${idx + 1}. Roll ${s.rollNo} - ${s.name}${reasonTag}`;
     });
 
     currentAbsentGroupMessage =
       `*Daily Absent Students List*\n` +
-      `Date: ${adminState.date}\n` +
+      `Date: ${formatDateNice(profState.date)}\n` +
       `Present: ${presentCount} | Absent: ${absentCount}\n\n` +
       `*Absent Students (Roll No & Name):*\n` +
       lines.join("\n") +
@@ -710,57 +891,102 @@
       .catch(() => toast("Copy failed. Select text manually."));
   }
 
-  function openAdminTab(name, btn) {
+  function openProfTab(name, btn) {
     if (name !== "scan") stopScan();
     document.querySelectorAll(".subtab").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
-    ["aTabList", "aTabScan", "aTabReport", "aTabManage", "aTabQr"].forEach(id => document.getElementById(id).classList.add("hidden"));
-    const map = { list: "aTabList", scan: "aTabScan", report: "aTabReport", manage: "aTabManage", qr: "aTabQr" };
+    ["pTabList", "pTabScan", "pTabReport", "pTabManage", "pTabQr"].forEach(id => document.getElementById(id).classList.add("hidden"));
+    const map = { list: "pTabList", scan: "pTabScan", report: "pTabReport", manage: "pTabManage", qr: "pTabQr" };
     document.getElementById(map[name]).classList.remove("hidden");
+  }
+
+  // --- ROLL CALL FILTERS & ACTIONS ---
+  function setRollFilter(f) {
+    rollFilter = f;
+    ["all","present","absent","unmarked","reason"].forEach(k => {
+      document.getElementById(`rf-${k}`).classList.remove("active-pill");
+    });
+    const map = { all: "rf-all", Present: "rf-present", Absent: "rf-absent", Unmarked: "rf-unmarked", Reason: "rf-reason" };
+    document.getElementById(map[f]).classList.add("active-pill");
+    renderList();
   }
 
   async function markOne(rollNo, status) {
     toast(`Marking Roll ${rollNo} ${status}...`);
-    const res = await apiPost({ action: "markAttendance", pin: adminPin, rollNo, status, date: adminState.date, mode: "manual" });
+    const res = await apiPost({ action: "markAttendance", pin: profPin, rollNo, status, date: profState.date, mode: "manual" });
     if (!res.ok) return toast(res.error);
-    const existing = adminState.dayRecords[rollNo] || {};
-    adminState.dayRecords[rollNo] = { status, time: res.time, studentReason: existing.studentReason || "", reasonTime: existing.reasonTime || "" };
-    updateAdminUI();
-    toast(`${res.name} saved as ${status}`);
+    const existing = profState.dayRecords[rollNo] || {};
+    const time12 = formatTime12h(res.time || getNow12h());
+    profState.dayRecords[rollNo] = {
+      status,
+      time: time12,
+      studentReason: existing.studentReason || existing.parentReason || "",
+      reasonTime: existing.reasonTime || ""
+    };
+    updateProfUI();
+    toast(`${res.name} marked ${status} (${time12})`);
+  }
+
+  async function markAllUnmarked(status) {
+    const unmarked = profState.students.filter(s => !profState.dayRecords[s.rollNo]);
+    if (!unmarked.length) return toast("All students are already marked.");
+    if (!confirm(`Mark ${unmarked.length} unmarked student(s) as ${status.toUpperCase()} for ${formatDateNice(profState.date)}?`)) return;
+    toast(`Marking ${unmarked.length} student(s) ${status}...`);
+    for (const s of unmarked) {
+      const res = await apiPost({ action: "markAttendance", pin: profPin, rollNo: s.rollNo, status, date: profState.date, mode: "manual" });
+      if (res.ok) {
+        profState.dayRecords[s.rollNo] = { status, time: formatTime12h(res.time || getNow12h()), studentReason: "", reasonTime: "" };
+      }
+    }
+    updateProfUI();
+    toast(`Marked ${unmarked.length} student(s) ${status}`);
   }
 
   async function markRemainingAbsent() {
-    const unmarked = adminState.students.filter(s => !adminState.dayRecords[s.rollNo]).length;
+    const unmarked = profState.students.filter(s => !profState.dayRecords[s.rollNo]).length;
     if (!unmarked) return toast("All students already marked for this date");
-    if (!confirm(`Mark ${unmarked} unmarked student(s) as ABSENT for ${adminState.date}?`)) return;
+    if (!confirm(`Mark ${unmarked} unmarked student(s) as ABSENT for ${formatDateNice(profState.date)}?`)) return;
     toast("Marking remaining absent...");
-    const res = await apiPost({ action: "markRemainingAbsent", pin: adminPin, date: adminState.date });
+    const res = await apiPost({ action: "markRemainingAbsent", pin: profPin, date: profState.date });
     if (!res.ok) return toast(res.error);
     toast(`${res.count} student(s) marked Absent`);
-    loadAdmin();
+    loadProf(true);
   }
 
   function renderList() {
-    const q = (document.getElementById("aSearch").value || "").toLowerCase();
-    const list = adminState.students.filter(s => s.name.toLowerCase().includes(q) || s.rollNo.toLowerCase().includes(q));
+    const q = (document.getElementById("profSearch").value || "").toLowerCase();
     const url = window.location.href.split("?")[0];
 
-    document.getElementById("aListBody").innerHTML = list.map(s => {
-      const rec = adminState.dayRecords[s.rollNo];
+    const list = profState.students.filter(s => {
+      if (!(s.name.toLowerCase().includes(q) || s.rollNo.toLowerCase().includes(q))) return false;
+      const rec = profState.dayRecords[s.rollNo];
+      const reason = rec ? (rec.studentReason || rec.parentReason || "") : "";
+      if (rollFilter === "Present") return rec && rec.status === "Present";
+      if (rollFilter === "Absent") return rec && rec.status === "Absent";
+      if (rollFilter === "Unmarked") return !rec;
+      if (rollFilter === "Reason") return Boolean(reason);
+      return true;
+    });
+
+    document.getElementById("profListBody").innerHTML = list.length ? list.map(s => {
+      const rec = profState.dayRecords[s.rollNo];
       let badge = `<span class="badge bg-gray">Not Marked</span>`;
       if (rec && rec.status === "Present") badge = `<span class="badge bg-green">Present</span>`;
       if (rec && rec.status === "Absent") badge = `<span class="badge bg-red">Absent</span>`;
 
+      const timeDisplay = rec && rec.time ? formatTime12h(rec.time) : "—";
+      const reason = rec ? (rec.studentReason || rec.parentReason || "") : "";
+
       let extra = `<span class="muted">—</span>`;
       if (rec && rec.status === "Absent") {
-        const digits = String(s.phone || "").replace(/\D/g, "");
+        const digits = String(s.phone || s.parentPhone || "").replace(/\D/g, "");
         const phone = digits.length === 10 ? "91" + digits : digits;
-        const msg = `Dear Student/Parent, ${s.name} (Roll ${s.rollNo}) is ABSENT on ${adminState.date}. Please submit the Student Reason of Absent here: ${url}`;
+        const msg = `Dear Student/Parent, ${s.name} (Roll ${s.rollNo}) is ABSENT on ${formatDateNice(profState.date)}. Please submit the Student Reason of Absent here: ${url}`;
         const wa = phone
           ? `<a href="https://wa.me/${phone}?text=${encodeURIComponent(msg)}" target="_blank" class="btn btn-wa btn-sm" style="margin-top:4px;">WhatsApp</a>`
-          : `<span class="muted" style="font-size:0.78rem;">(No number saved by student yet)</span>`;
-        extra = rec.studentReason
-          ? `<strong>${esc(rec.studentReason)}</strong>`
+          : `<span class="muted" style="font-size:0.76rem;">(No WhatsApp number saved yet)</span>`;
+        extra = reason
+          ? `<strong>${esc(reason)}</strong>`
           : `<div class="muted">Awaiting reason</div>${wa}`;
       }
 
@@ -769,16 +995,54 @@
           <td>${esc(s.rollNo)}</td>
           <td><strong>${esc(s.name)}</strong></td>
           <td>${badge}</td>
+          <td style="white-space:nowrap; font-weight:600; font-size:0.83rem;">${esc(timeDisplay)}</td>
           <td style="white-space:nowrap;">
             <button class="btn btn-outline btn-sm" onclick="markOne('${esc(s.rollNo)}','Present')">P</button>
             <button class="btn btn-outline btn-sm" onclick="markOne('${esc(s.rollNo)}','Absent')">A</button>
           </td>
           <td>${extra}</td>
         </tr>`;
-    }).join("");
+    }).join("") : `<tr><td colspan="6" class="muted">No students match this filter.</td></tr>`;
   }
 
-  // --- QR SCANNER ---
+  // --- QR SCANNER + LIVE SCAN TIME RECORDER ---
+  function renderScanLog() {
+    const presentToday = profState.students
+      .filter(s => profState.dayRecords[s.rollNo] && profState.dayRecords[s.rollNo].status === "Present")
+      .map(s => ({
+        rollNo: s.rollNo,
+        name: s.name,
+        time: formatTime12h(profState.dayRecords[s.rollNo].time)
+      }));
+
+    // Prioritize most recently scanned in this session at the top
+    const ordered = [];
+    const seen = new Set();
+    sessionScanLog.forEach(item => {
+      ordered.push(item);
+      seen.add(item.rollNo);
+    });
+    presentToday.forEach(item => {
+      if (!seen.has(item.rollNo)) ordered.push(item);
+    });
+
+    document.getElementById("scanLogCount").textContent = ordered.length;
+    const container = document.getElementById("scanLogList");
+    if (!ordered.length) {
+      container.innerHTML = `<div class="muted">No QR scans recorded yet for ${esc(formatDateNice(profState.date))}.</div>`;
+      return;
+    }
+    container.innerHTML = ordered.map(item => `
+      <div class="scan-log-item">
+        <div><strong>Roll ${esc(item.rollNo)} — ${esc(item.name)}</strong></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="badge bg-green">Present</span>
+          <strong style="white-space:nowrap;">${esc(item.time)}</strong>
+        </div>
+      </div>
+    `).join("");
+  }
+
   function startScan() {
     if (scanner) return;
     const msg = document.getElementById("scanMsg");
@@ -788,14 +1052,26 @@
       const roll = text.trim();
       if (lastScan.roll === roll && Date.now() - lastScan.time < 3000) return;
       lastScan = { roll, time: Date.now() };
-      msg.textContent = `Saving Roll ${roll}...`;
-      const res = await apiPost({ action: "markAttendance", pin: adminPin, rollNo: roll, status: "Present", date: adminState.date, mode: "scan" });
-      if (!res.ok) { playBeep(false); msg.style.background = "var(--red-bg)"; msg.textContent = res.error; return; }
+      msg.textContent = `Recording QR scan for Roll ${roll}...`;
+
+      const res = await apiPost({ action: "markAttendance", pin: profPin, rollNo: roll, status: "Present", date: profState.date, mode: "scan" });
+      if (!res.ok) {
+        playBeep(false);
+        msg.style.background = "var(--red-bg)";
+        msg.textContent = res.error;
+        return;
+      }
+
+      const scanTime12 = formatTime12h(res.time || getNow12h());
       playBeep(true);
       msg.style.background = "var(--green-bg)";
-      msg.textContent = res.alreadyMarked ? `Already Present: ${res.name}` : `PRESENT SAVED: Roll ${res.rollNo} - ${res.name}`;
-      adminState.dayRecords[res.rollNo] = { status: "Present", time: res.time, studentReason: "", reasonTime: "" };
-      updateAdminUI();
+      msg.textContent = res.alreadyMarked
+        ? `Already Present: ${res.name} (Scanned at ${scanTime12})`
+        : `PRESENT SAVED: Roll ${res.rollNo} - ${res.name} at ${scanTime12}`;
+
+      profState.dayRecords[res.rollNo] = { status: "Present", time: scanTime12, studentReason: "", reasonTime: "" };
+      sessionScanLog = [{ rollNo: res.rollNo, name: res.name, time: scanTime12 }, ...sessionScanLog.filter(x => x.rollNo !== res.rollNo)];
+      updateProfUI();
     }, () => {}).then(() => {
       document.getElementById("btnStart").classList.add("hidden");
       document.getElementById("btnStop").classList.remove("hidden");
@@ -817,14 +1093,23 @@
     }).catch(() => { scanner = null; });
   }
 
-  // --- WEEKLY & MONTHLY REPORT ---
+  // --- WEEKLY, MONTHLY & 75% DEFAULTERS REPORT ---
   function setReportFilter(f) { reportFilter = f; renderReport(); }
   function renderReport() {
-    let list = adminState.analytics;
+    let list = profState.analytics;
     if (reportFilter === "defaulter") list = list.filter(a => a.total > 0 && a.percentage < 75);
     if (reportFilter === "safe") list = list.filter(a => a.total > 0 && a.percentage >= 75);
 
-    document.getElementById("aReportBody").innerHTML = list.length
+    // Prepare WhatsApp Share link for Below 75% Defaulters
+    const defaulters = profState.analytics.filter(a => a.total > 0 && a.percentage < 75);
+    const defMsg = defaulters.length
+      ? `*Attendance Defaulters List (Below 75%)*\nAs of: ${formatDateNice(profState.date)}\n\n` +
+        defaulters.map((d, i) => `${i + 1}. Roll ${d.rollNo} - ${d.name} (${d.percentage}% | ${d.present}/${d.total})`).join("\n") +
+        `\n\nParents are requested to ensure regular attendance.`
+      : `Attendance Report (${formatDateNice(profState.date)}): No students are currently below 75%.`;
+    document.getElementById("btnShareDefaultersWA").href = `https://wa.me/?text=${encodeURIComponent(defMsg)}`;
+
+    document.getElementById("profReportBody").innerHTML = list.length
       ? list.map(a => `
           <tr>
             <td>${esc(a.rollNo)}</td>
@@ -839,11 +1124,11 @@
 
   // --- ADD / REMOVE STUDENTS ---
   function renderManage() {
-    document.getElementById("manageBody").innerHTML = adminState.students.map(s => `
+    document.getElementById("manageBody").innerHTML = profState.students.map(s => `
       <tr>
         <td>${esc(s.rollNo)}</td>
         <td><strong>${esc(s.name)}</strong></td>
-        <td>${s.phone ? esc(s.phone) : '<span class="muted">Not submitted yet</span>'}</td>
+        <td>${(s.phone || s.parentPhone) ? esc(s.phone || s.parentPhone) : '<span class="muted">Not submitted yet</span>'}</td>
         <td><button class="btn btn-red btn-sm" onclick="removeStudent('${esc(s.rollNo)}')">Remove</button></td>
       </tr>`).join("");
   }
@@ -855,31 +1140,31 @@
     if (!rollNo || !name) return toast("Enter Roll No and Student Name");
 
     toast("Adding student to Master Sheet...");
-    const res = await apiPost({ action: "addStudent", pin: adminPin, rollNo, name, phone });
+    const res = await apiPost({ action: "addStudent", pin: profPin, rollNo, name, phone });
     if (!res.ok) return toast(res.error || "Could not add student");
 
     document.getElementById("newRoll").value = "";
     document.getElementById("newName").value = "";
     document.getElementById("newPhone").value = "";
     toast(`Added Roll ${res.rollNo} - ${res.name}`);
-    loadAdmin();
+    loadProf(true);
   }
 
   async function removeStudent(rollNo) {
-    const target = adminState.students.find(s => s.rollNo === rollNo);
+    const target = profState.students.find(s => s.rollNo === rollNo);
     const label = target ? `Roll ${target.rollNo} (${target.name})` : `Roll ${rollNo}`;
     if (!confirm(`Remove ${label} from the student list?`)) return;
 
     toast("Removing student...");
-    const res = await apiPost({ action: "removeStudent", pin: adminPin, rollNo });
+    const res = await apiPost({ action: "removeStudent", pin: profPin, rollNo });
     if (!res.ok) return toast(res.error || "Could not remove student");
     toast(`Removed ${label}`);
-    loadAdmin();
+    loadProf(true);
   }
 
   // --- PRINT QR CARDS ---
   function renderQRs() {
-    document.getElementById("qrGrid").innerHTML = adminState.students.map(s => `
+    document.getElementById("qrGrid").innerHTML = profState.students.map(s => `
       <div class="qr-card">
         <div style="font-size:0.74rem; color:#64748b; font-weight:700;">ATTENDANCE QR PASS</div>
         <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(s.rollNo)}" />
@@ -888,23 +1173,25 @@
       </div>`).join("");
   }
 
-  // --- DOWNLOAD EXCEL (.XLSX) ---
+  // --- DOWNLOAD EXCEL (.XLSX) WITH 12-HOUR TIMES ---
   function downloadExcel() {
     const wb = XLSX.utils.book_new();
-    const s1 = adminState.analytics.map(a => ({
-      "Roll No": a.rollNo, "Student Name": a.name, "Student WhatsApp": a.phone,
+    const s1 = profState.analytics.map(a => ({
+      "Roll No": a.rollNo, "Student Name": a.name, "Student WhatsApp": a.phone || a.parentPhone || "",
       "This Week Present": `${a.weekPresent}/${a.weekTotal}`,
       "This Month Present": `${a.monthPresent}/${a.monthTotal}`,
       "Total Present": a.present, "Total Absent": a.absent,
       "Attendance %": a.percentage, "Status": a.eligibility
     }));
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(s1), "Weekly_Monthly_Summary");
-    const s2 = adminState.allLogs.map(l => ({
+
+    const s2 = profState.allLogs.map(l => ({
       "Date": l.date, "Roll No": l.rollNo, "Name": l.name,
-      "Status": l.status, "Time": l.time, "Student Reason of Absent": l.studentReason
+      "Status": l.status, "Scan / Mark Time (12-Hr)": formatTime12h(l.time),
+      "Student Reason of Absent": l.studentReason || l.parentReason || ""
     }));
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(s2), "Daily_Master_Log");
-    XLSX.writeFile(wb, `Master_Attendance_${adminState.date}.xlsx`);
+    XLSX.writeFile(wb, `Master_Attendance_${profState.date}.xlsx`);
     toast("Excel downloaded!");
   }
 </script>
