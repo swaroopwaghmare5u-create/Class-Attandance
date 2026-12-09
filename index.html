@@ -3,90 +3,173 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Class Attendance Portal</title>
+  <title>Smart Class Attendance Portal</title>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
-      --bg: #f1f5f9; --card: #ffffff; --ink: #0f172a; --muted: #64748b;
-      --blue: #2563eb; --green: #16a34a; --green-bg: #dcfce7;
-      --red: #dc2626; --red-bg: #fee2e2; --amber: #d97706; --amber-bg: #fef3c7;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --ink: #0f172a;
+      --muted: #64748b;
       --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 40px; }
 
+    body.dark {
+      --bg: #000000;
+      --surface: #0b1120;
+      --surface-2: #111827;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.14);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.14);
+      --amber: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.14);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 48px; transition: background 0.25s, color 0.25s; }
+
+    /* Top Header */
     .topbar {
-      background: var(--ink); color: #fff; padding: 14px 16px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 40;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: #fff; padding: 13px 16px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      position: sticky; top: 0; z-index: 50; box-shadow: 0 4px 14px rgba(0,0,0,0.2);
     }
-    .brand { font-weight: 700; font-size: 1.05rem; }
-    .tabs { display: flex; gap: 6px; background: #1e293b; padding: 4px; border-radius: 10px; }
-    .tab-btn { border: none; background: transparent; color: #cbd5e1; padding: 7px 14px; border-radius: 7px; font-weight: 600; cursor: pointer; }
-    .tab-btn.active { background: var(--blue); color: #fff; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.05rem; letter-spacing: 0.2px; }
+    .live-dot { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e; display: inline-block; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .tabs { display: flex; gap: 4px; background: rgba(255,255,255,0.1); padding: 4px; border-radius: 10px; }
+    .tab-btn { border: none; background: transparent; color: #cbd5e1; padding: 7px 14px; border-radius: 7px; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: 0.2s; }
+    .tab-btn.active { background: #4f46e5; color: #fff; }
+    .theme-btn {
+      border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); color: #fff;
+      padding: 7px 10px; border-radius: 9px; cursor: pointer; font-size: 0.82rem; font-weight: 600;
+    }
 
-    .wrap { max-width: 920px; margin: 16px auto; padding: 0 14px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+    .wrap { max-width: 960px; margin: 18px auto; padding: 0 14px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow);
+    }
     .hidden { display: none !important; }
-    h2 { margin: 0 0 10px; font-size: 1.15rem; }
-    h3 { margin: 0 0 10px; font-size: 1rem; }
-    .muted { color: var(--muted); font-size: 0.88rem; }
+    h2 { margin: 0 0 8px; font-size: 1.15rem; font-weight: 700; }
+    h3 { margin: 0 0 8px; font-size: 1rem; font-weight: 700; }
+    .muted { color: var(--muted); font-size: 0.86rem; }
 
+    /* Inputs & Buttons */
     .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-    input, textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 9px; font-size: 0.95rem; }
-    .btn { border: none; border-radius: 9px; padding: 11px 16px; font-weight: 600; cursor: pointer; font-size: 0.92rem; }
-    .btn-blue { background: var(--blue); color: #fff; }
-    .btn-green { background: var(--green); color: #fff; }
-    .btn-red { background: var(--red); color: #fff; }
-    .btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--border); }
-    .btn-sm { padding: 6px 11px; font-size: 0.82rem; border-radius: 7px; }
+    input, textarea {
+      width: 100%; padding: 11px 13px; border: 1.5px solid var(--border); border-radius: 10px;
+      font-size: 0.94rem; background: var(--surface-2); color: var(--ink); transition: border 0.2s;
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--primary); }
+    .btn {
+      border: none; border-radius: 10px; padding: 11px 16px; font-weight: 600; cursor: pointer;
+      font-size: 0.9rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      text-decoration: none; transition: transform 0.1s, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-wa { background: #25D366; color: #052e16; font-weight: 700; }
+    .btn-red { background: #dc2626; color: #fff; }
+    .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--border); }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; border-radius: 8px; }
     .btn-full { width: 100%; }
 
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin: 12px 0; }
-    .stat { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
-    .stat-num { font-size: 1.4rem; font-weight: 800; }
-    .stat-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    /* Stat Tiles */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin: 14px 0; }
+    .stat {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 13px 10px; text-align: center;
+    }
+    .stat-num { font-size: 1.45rem; font-weight: 800; line-height: 1.2; }
+    .stat-lbl { font-size: 0.77rem; color: var(--muted); margin-top: 4px; font-weight: 600; }
 
-    .banner { padding: 13px; border-radius: 10px; margin: 10px 0; border-left: 5px solid; }
+    /* Progress Bar */
+    .prog-track { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .prog-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+
+    /* Banners & Badges */
+    .banner { padding: 13px 15px; border-radius: 12px; margin: 10px 0; border-left: 5px solid; font-size: 0.93rem; }
     .b-green { background: var(--green-bg); border-color: var(--green); }
     .b-red { background: var(--red-bg); border-color: var(--red); }
     .b-amber { background: var(--amber-bg); border-color: var(--amber); }
 
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
     .bg-green { background: var(--green-bg); color: var(--green); }
     .bg-red { background: var(--red-bg); color: var(--red); }
-    .bg-gray { background: #e2e8f0; color: #475569; }
+    .bg-gray { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
 
-    .subtabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 14px; padding-bottom: 4px; }
-    .subtab { border: 1px solid var(--border); background: #fff; color: var(--muted); padding: 8px 14px; border-radius: 999px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-    .subtab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    /* Top Absent Share Box */
+    .absent-share-card {
+      border: 1.5px solid var(--red); background: linear-gradient(180deg, var(--red-bg) 0%, var(--surface) 45%);
+    }
+    .absent-preview {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; font-size: 0.87rem; white-space: pre-wrap; max-height: 180px; overflow-y: auto;
+      margin: 10px 0; line-height: 1.45;
+    }
 
-    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
-    .chip { background: #f8fafc; border: 1px solid var(--border); padding: 6px 11px; border-radius: 999px; font-size: 0.82rem; cursor: pointer; }
+    /* Subtabs */
+    .subtabs { display: flex; gap: 7px; overflow-x: auto; margin-bottom: 14px; padding-bottom: 4px; }
+    .subtab {
+      border: 1.5px solid var(--border); background: var(--surface); color: var(--muted);
+      padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 0.84rem; cursor: pointer; white-space: nowrap;
+    }
+    .subtab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
+    /* Quick Chips */
+    .chips { display: flex; gap: 7px; flex-wrap: wrap; margin: 8px 0 10px; }
+    .chip {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--ink);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; cursor: pointer;
+    }
+    .chip:hover { border-color: var(--primary); }
+
+    /* Tables */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td { padding: 9px 8px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { background: #f8fafc; color: #334155; }
+    th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-2); color: var(--muted); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.3px; }
 
-    #qr-reader { width: 100%; max-width: 400px; margin: 0 auto; border-radius: 12px; overflow: hidden; }
-    .scan-box { max-width: 400px; margin: 10px auto; text-align: center; padding: 11px; border-radius: 10px; font-weight: 700; background: #f8fafc; }
-
-    .qr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
-    .qr-card { border: 1.5px dashed #94a3b8; border-radius: 10px; padding: 10px; text-align: center; page-break-inside: avoid; }
-    .qr-card img { width: 120px; height: 120px; display: block; margin: 6px auto; }
+    /* QR Scanner & Cards */
+    #qr-reader { width: 100%; max-width: 400px; margin: 0 auto; border-radius: 14px; overflow: hidden; }
+    .scan-box { max-width: 400px; margin: 12px auto; text-align: center; padding: 12px; border-radius: 10px; font-weight: 700; background: var(--surface-2); border: 1px solid var(--border); }
+    .qr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; }
+    .qr-card { border: 1.5px dashed #94a3b8; border-radius: 12px; padding: 12px; text-align: center; background: #fff; color: #0f172a; page-break-inside: avoid; }
+    .qr-card img { width: 125px; height: 125px; display: block; margin: 6px auto; }
 
     #toast {
-      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
-      background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px;
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 10px 20px; border-radius: 999px; border: 1px solid #334155;
       font-size: 0.86rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 99;
     }
     #toast.show { opacity: 1; }
 
     @media print {
-      .topbar, .no-print, #parentView, #adminLogin, .subtabs, #aTabScan, #aTabList, #aTabReport { display: none !important; }
-      body { background: #fff; }
-      .card { border: none; padding: 0; }
+      .topbar, .no-print, #parentView, #adminLogin, .subtabs, #aTabScan, #aTabList, #aTabReport, #aTabManage, #absentShareBox { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .card { border: none; box-shadow: none; padding: 0; }
       .qr-grid { grid-template-columns: repeat(3, 1fr); }
     }
   </style>
@@ -94,25 +177,28 @@
 <body>
 
 <div class="topbar">
-  <div class="brand">Class Attendance</div>
-  <div class="tabs">
-    <button class="tab-btn active" id="btnParent" onclick="switchMode('parent')">Parent</button>
-    <button class="tab-btn" id="btnAdmin" onclick="switchMode('admin')">Admin / Sir</button>
+  <div class="brand"><span class="live-dot"></span> Smart Attendance</div>
+  <div class="top-actions">
+    <button class="theme-btn" id="themeToggle" onclick="toggleTheme()">Dark</button>
+    <div class="tabs">
+      <button class="tab-btn active" id="btnParent" onclick="switchMode('parent')">Student / Parent</button>
+      <button class="tab-btn" id="btnAdmin" onclick="switchMode('admin')">Admin / Sir</button>
+    </div>
   </div>
 </div>
 
 <div class="wrap">
 
-  <!-- ================= PARENT SECTION ================= -->
+  <!-- ================= STUDENT / PARENT VIEW ================= -->
   <div id="parentView">
     <div class="card" id="parentLogin">
       <h2>Check Student Attendance</h2>
-      <p class="muted">Enter your child's Name and Roll Number to see weekly, monthly, and daily attendance.</p>
+      <p class="muted">Enter Student Name and Roll Number to view live daily, weekly, and monthly attendance.</p>
       <div class="row">
         <div style="flex:2; min-width:170px;"><input id="pName" placeholder="Student Name (e.g., Aarav)" /></div>
         <div style="flex:1; min-width:120px;"><input id="pRoll" placeholder="Roll No (e.g., 1)" /></div>
       </div>
-      <button class="btn btn-blue btn-full" onclick="checkParentAttendance()">Check Attendance</button>
+      <button class="btn btn-primary btn-full" onclick="checkParentAttendance()">Check Live Attendance</button>
     </div>
 
     <div id="parentDash" class="hidden">
@@ -124,16 +210,16 @@
           </div>
           <div style="display:flex; gap:6px;">
             <button class="btn btn-outline btn-sm" onclick="checkParentAttendance(true)">Refresh</button>
-            <button class="btn btn-outline btn-sm" onclick="resetParent()">Change Student</button>
+            <button class="btn btn-outline btn-sm" onclick="resetParent()">Switch Student</button>
           </div>
         </div>
 
         <div id="pTodayBox"></div>
+        <div id="pWarnBox" class="hidden banner b-amber"></div>
 
-        <!-- Weekly, Monthly, and Overall Attendance Boxes -->
         <div class="stats">
           <div class="stat">
-            <div class="stat-num" style="color:var(--blue);" id="pWeek">0 / 0</div>
+            <div class="stat-num" style="color:var(--primary);" id="pWeek">0 / 0</div>
             <div class="stat-lbl">Present This Week</div>
           </div>
           <div class="stat">
@@ -149,27 +235,38 @@
             <div class="stat-lbl">Total Absent Days</div>
           </div>
         </div>
+        <div class="prog-track"><div id="pProgFill" class="prog-fill"></div></div>
       </div>
 
-      <!-- Parent Absence Reason Box -->
+      <!-- STUDENT REASON OF ABSENT CARD -->
       <div id="pReasonBox" class="card hidden">
-        <h3>Share Absence Reason with Professor</h3>
+        <h3>Student Reason of Absent</h3>
         <p class="muted" id="pReasonDateText"></p>
         <div class="chips">
           <span class="chip" onclick="setReason('Medical / Fever')">Medical / Fever</span>
-          <span class="chip" onclick="setReason('Family Function / Emergency')">Family Function / Emergency</span>
+          <span class="chip" onclick="setReason('Family Emergency')">Family Emergency</span>
           <span class="chip" onclick="setReason('Transport / Train Delay')">Transport / Train Delay</span>
-          <span class="chip" onclick="setReason('Personal Work')">Personal Work</span>
+          <span class="chip" onclick="setReason('Personal / Official Work')">Personal / Official Work</span>
         </div>
-        <textarea id="pReasonInput" rows="2" placeholder="Write reason why student was absent..."></textarea>
-        <button class="btn btn-blue btn-full" style="margin-top:8px;" onclick="sendReason()">Submit Reason</button>
+        <textarea id="pReasonInput" rows="2" placeholder="Enter student reason of absent..."></textarea>
+        <button class="btn btn-primary btn-full" style="margin-top:8px;" onclick="sendReason()">Submit Reason to Professor</button>
+      </div>
+
+      <!-- STUDENT WHATSAPP NUMBER UPDATE CARD -->
+      <div class="card">
+        <h3>Student / Parent WhatsApp Number</h3>
+        <p class="muted" id="pPhoneStatus">Save your 10-digit WhatsApp number so your professor can send attendance updates.</p>
+        <div class="row" style="margin-bottom:0;">
+          <input id="pPhoneInput" type="tel" inputmode="numeric" placeholder="Enter 10-digit WhatsApp number" style="flex:1; min-width:190px;" />
+          <button class="btn btn-wa" onclick="saveStudentPhone()">Save WhatsApp Number</button>
+        </div>
       </div>
 
       <div class="card">
         <h3>Date-Wise Attendance Record</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Date</th><th>Status</th><th>Time</th><th>Reason</th></tr></thead>
+            <thead><tr><th>Date</th><th>Status</th><th>Time</th><th>Student Reason of Absent</th></tr></thead>
             <tbody id="pHistory"></tbody>
           </table>
         </div>
@@ -177,27 +274,28 @@
     </div>
   </div>
 
-  <!-- ================= ADMIN / PROFESSOR SECTION ================= -->
+  <!-- ================= ADMIN / PROFESSOR VIEW ================= -->
   <div id="adminView" class="hidden">
     <div class="card" id="adminLogin">
       <h2>Admin / Professor Login</h2>
-      <p class="muted">Enter Admin PIN (default: 1234) to scan QR codes, mark attendance, and export Excel.</p>
+      <p class="muted">Enter Admin PIN to scan QR codes, share absent lists on WhatsApp, manage students, and export Excel.</p>
       <div class="row">
         <input id="aPin" type="password" inputmode="numeric" placeholder="Enter Admin PIN" style="flex:1;" />
-        <button class="btn btn-blue" onclick="loginAdmin()">Open Admin Panel</button>
+        <button class="btn btn-primary" onclick="loginAdmin()">Unlock Dashboard</button>
       </div>
     </div>
 
     <div id="adminDash" class="hidden">
+      <!-- TOP SUMMARY BAR -->
       <div class="card no-print">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <div style="display:flex; align-items:center; gap:8px;">
             <strong>Date:</strong>
-            <input type="date" id="aDate" style="width:auto; padding:7px;" onchange="loadAdmin()" />
+            <input type="date" id="aDate" style="width:auto; padding:7px 10px;" onchange="loadAdmin()" />
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button class="btn btn-green btn-sm" onclick="downloadExcel()">Download Excel (.xlsx)</button>
-            <button class="btn btn-outline btn-sm" onclick="loadAdmin()">Sync Sheet</button>
+            <button class="btn btn-outline btn-sm" onclick="loadAdmin()">Sync</button>
             <button class="btn btn-outline btn-sm" onclick="logoutAdmin()">Lock</button>
           </div>
         </div>
@@ -209,23 +307,40 @@
         </div>
       </div>
 
-      <div class="subtabs no-print">
-        <button class="subtab active" onclick="openAdminTab('list', this)">1. Easy Roll Call</button>
-        <button class="subtab" onclick="openAdminTab('scan', this)">2. QR Scanner</button>
-        <button class="subtab" onclick="openAdminTab('report', this)">3. Week &amp; Month Report</button>
-        <button class="subtab" onclick="openAdminTab('qr', this)">4. Print QR Cards</button>
+      <!-- TOP ABSENT LIST BOX FOR PARENTS WHATSAPP GROUP -->
+      <div id="absentShareBox" class="card absent-share-card no-print">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <h2 style="margin-bottom:2px;" id="absentShareTitle">Absent Students List (Parents Group)</h2>
+            <div class="muted">Tap Share to WhatsApp Group, select your Parents Group, and press Send.</div>
+          </div>
+          <div style="display:flex; gap:7px; flex-wrap:wrap;">
+            <a id="btnShareGroupWA" href="#" target="_blank" class="btn btn-wa btn-sm">Share to WhatsApp Group</a>
+            <button class="btn btn-outline btn-sm" onclick="copyAbsentList()">Copy List</button>
+          </div>
+        </div>
+        <div id="absentPreview" class="absent-preview">No absent students marked for this date yet.</div>
       </div>
 
-      <!-- TAB 1: EASY MANUAL ROLL CALL + REASONS -->
+      <!-- ADMIN SUB-TABS -->
+      <div class="subtabs no-print">
+        <button class="subtab active" onclick="openAdminTab('list', this)">1. Roll Call &amp; Reasons</button>
+        <button class="subtab" onclick="openAdminTab('scan', this)">2. QR Scanner</button>
+        <button class="subtab" onclick="openAdminTab('report', this)">3. Week &amp; Month Report</button>
+        <button class="subtab" onclick="openAdminTab('manage', this)">4. Add / Remove Students</button>
+        <button class="subtab" onclick="openAdminTab('qr', this)">5. Print QR Cards</button>
+      </div>
+
+      <!-- TAB 1: ROLL CALL & REASONS -->
       <div id="aTabList" class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <h2 style="margin:0;">Mark Attendance &amp; Check Reasons</h2>
+          <h2 style="margin:0;">Daily Roll Call &amp; Student Reasons</h2>
           <button class="btn btn-red btn-sm" onclick="markRemainingAbsent()">Mark Unmarked Absent</button>
         </div>
         <input id="aSearch" placeholder="Search roll number or student name..." style="margin-bottom:10px;" oninput="renderList()" />
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Roll</th><th>Name</th><th>Status</th><th>Mark</th><th>Parent Reason / Alert</th></tr></thead>
+            <thead><tr><th>Roll</th><th>Student</th><th>Status</th><th>Mark</th><th>Student Reason of Absent / Alert</th></tr></thead>
             <tbody id="aListBody"></tbody>
           </table>
         </div>
@@ -233,19 +348,26 @@
 
       <!-- TAB 2: QR SCANNER -->
       <div id="aTabScan" class="card hidden">
-        <h2>Scan Student QR Code</h2>
-        <p class="muted">Point camera at a student's QR card to mark Present automatically in Google Sheets.</p>
+        <h2>QR Attendance Scanner</h2>
+        <p class="muted">Point rear camera at student QR card to mark Present automatically in the Master Google Sheet.</p>
         <div id="qr-reader"></div>
-        <div id="scanMsg" class="scan-box">Camera is off. Tap Start Scanner below.</div>
+        <div id="scanMsg" class="scan-box">Camera stopped. Tap Start Scanner below.</div>
         <div class="row" style="justify-content:center;">
-          <button class="btn btn-blue" id="btnStart" onclick="startScan()">Start Camera Scanner</button>
+          <button class="btn btn-primary" id="btnStart" onclick="startScan()">Start Camera Scanner</button>
           <button class="btn btn-outline hidden" id="btnStop" onclick="stopScan()">Stop Camera</button>
         </div>
       </div>
 
-      <!-- TAB 3: WEEKLY & MONTHLY ANALYTICS -->
+      <!-- TAB 3: WEEKLY & MONTHLY REPORT -->
       <div id="aTabReport" class="card hidden">
-        <h2>Weekly, Monthly &amp; Overall Report</h2>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h2 style="margin:0;">Weekly, Monthly &amp; 75% Report</h2>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-outline btn-sm" onclick="setReportFilter('all')">All</button>
+            <button class="btn btn-red btn-sm" onclick="setReportFilter('defaulter')">Below 75%</button>
+            <button class="btn btn-green btn-sm" onclick="setReportFilter('safe')">75%+</button>
+          </div>
+        </div>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Roll</th><th>Name</th><th>This Week</th><th>This Month</th><th>Overall</th><th>%</th></tr></thead>
@@ -254,11 +376,31 @@
         </div>
       </div>
 
-      <!-- TAB 4: PRINTABLE QR CARDS -->
+      <!-- TAB 4: ADD / REMOVE STUDENTS -->
+      <div id="aTabManage" class="card hidden">
+        <h2>Add New Student</h2>
+        <p class="muted">New students are saved directly to your Google Master Sheet with an automatic QR code.</p>
+        <div class="row">
+          <div style="flex:1; min-width:100px;"><input id="newRoll" placeholder="Roll No" /></div>
+          <div style="flex:2; min-width:170px;"><input id="newName" placeholder="Full Student Name" /></div>
+          <div style="flex:1.5; min-width:150px;"><input id="newPhone" type="tel" placeholder="WhatsApp (Optional)" /></div>
+          <button class="btn btn-primary" onclick="addStudent()">+ Add Student</button>
+        </div>
+        <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+        <h3>Current Student List (<span id="manageCount">0</span>)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Roll</th><th>Name</th><th>Student WhatsApp</th><th>Action</th></tr></thead>
+            <tbody id="manageBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 5: PRINTABLE QR CARDS -->
       <div id="aTabQr" class="card hidden">
         <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <h2 style="margin:0;">Student QR Cards</h2>
-          <button class="btn btn-blue btn-sm" onclick="window.print()">Print / Save PDF</button>
+          <h2 style="margin:0;">Printable Student QR Cards</h2>
+          <button class="btn btn-primary btn-sm" onclick="window.print()">Print / Save PDF</button>
         </div>
         <div id="qrGrid" class="qr-grid"></div>
       </div>
@@ -269,12 +411,36 @@
 <div id="toast"></div>
 
 <script>
-  // Your connected Google Apps Script Master Sheet API
+  // Connected Google Apps Script Master Sheet API
   const API_URL = "https://script.google.com/macros/s/AKfycbzE5Lj7tVaFQKWlq1cx3Qs5naanI-j7d_ZGahds69NThKaJWBMFRNdhJ9EFUTYNnJcQPQ/exec";
 
   let adminPin = "", adminState = null, scanner = null;
-  let lastScan = { roll: "", time: 0 };
+  let reportFilter = "all", lastScan = { roll: "", time: 0 };
   let savedParent = { name: "", rollNo: "" }, activeReasonDate = "";
+  let currentAbsentGroupMessage = "";
+
+  // ================= THEME (AMOLED DARK / LIGHT) =================
+  function applyTheme(theme) {
+    const isDark = theme === "dark";
+    document.body.classList.toggle("dark", isDark);
+    document.getElementById("themeToggle").textContent = isDark ? "Light" : "Dark";
+    localStorage.setItem("att_theme", theme);
+  }
+  function toggleTheme() {
+    applyTheme(document.body.classList.contains("dark") ? "light" : "dark");
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    applyTheme(localStorage.getItem("att_theme") || "dark");
+    const s = localStorage.getItem("parent_info");
+    if (s) {
+      try {
+        const d = JSON.parse(s);
+        document.getElementById("pName").value = d.name || "";
+        document.getElementById("pRoll").value = d.rollNo || "";
+      } catch (e) {}
+    }
+  });
 
   function esc(s) {
     return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
@@ -285,7 +451,7 @@
     t.textContent = msg;
     t.classList.add("show");
     clearTimeout(t._t);
-    t._t = setTimeout(() => t.classList.remove("show"), 2500);
+    t._t = setTimeout(() => t.classList.remove("show"), 2600);
   }
 
   function playBeep(ok = true) {
@@ -325,24 +491,13 @@
     document.getElementById("btnAdmin").classList.toggle("active", m === "admin");
   }
 
-  // ================= PARENT LOGIC =================
-  window.addEventListener("DOMContentLoaded", () => {
-    const s = localStorage.getItem("parent_info");
-    if (s) {
-      try {
-        const d = JSON.parse(s);
-        document.getElementById("pName").value = d.name || "";
-        document.getElementById("pRoll").value = d.rollNo || "";
-      } catch (e) {}
-    }
-  });
-
+  // ================= STUDENT / PARENT PORTAL =================
   async function checkParentAttendance(silent = false) {
     const name = document.getElementById("pName").value.trim();
     const rollNo = document.getElementById("pRoll").value.trim();
-    if (!name || !rollNo) return toast("Please enter both Name and Roll Number");
+    if (!name || !rollNo) return toast("Enter both Student Name and Roll Number");
 
-    if (!silent) toast("Loading attendance...");
+    if (!silent) toast("Syncing live attendance...");
     try {
       const data = await apiGet({ action: "parentLookup", name, rollNo });
       if (!data.ok) return toast(data.error || "Student not found");
@@ -355,32 +510,53 @@
       document.getElementById("pTitle").textContent = data.student.name;
       document.getElementById("pSub").textContent = `Roll No: ${data.student.rollNo}`;
 
+      // Saved WhatsApp Number
+      document.getElementById("pPhoneInput").value = data.student.phone || "";
+      document.getElementById("pPhoneStatus").textContent = data.student.phone
+        ? `Saved WhatsApp number: ${data.student.phone}. You can update it anytime:`
+        : "No WhatsApp number saved yet. Enter your 10-digit WhatsApp number below:";
+
+      // Stats + Progress Bar
       document.getElementById("pWeek").textContent = `${data.stats.weekP} / ${data.stats.weekTotal} days`;
       document.getElementById("pMonth").textContent = `${data.stats.monthP} / ${data.stats.monthTotal} days`;
       document.getElementById("pOverallPct").textContent = `${data.stats.percentage}%`;
       document.getElementById("pTotalAbsent").textContent = data.stats.absent;
 
-      const box = document.getElementById("pTodayBox");
-      if (!data.todayRecord) {
-        box.innerHTML = `<div class="banner" style="background:#f8fafc; border-color:#94a3b8;"><strong>Today (${esc(data.today)}):</strong> Attendance not marked yet.</div>`;
-      } else if (data.todayRecord.status === "Present") {
-        box.innerHTML = `<div class="banner b-green"><strong>Today (${esc(data.today)}): PRESENT</strong> (Time: ${esc(data.todayRecord.time)})</div>`;
+      const fill = document.getElementById("pProgFill");
+      fill.style.width = `${Math.min(data.stats.percentage, 100)}%`;
+      fill.style.background = data.stats.percentage >= 75 ? "var(--green)" : "var(--red)";
+
+      const warn = document.getElementById("pWarnBox");
+      if (data.stats.total > 0 && data.stats.percentage < 75) {
+        warn.classList.remove("hidden");
+        warn.innerHTML = `<strong>Attendance Alert:</strong> Current attendance (${data.stats.percentage}%) is below the 75% requirement.`;
       } else {
-        box.innerHTML = `<div class="banner b-red"><strong>Today (${esc(data.today)}): ABSENT</strong></div>`;
+        warn.classList.add("hidden");
       }
 
+      // Today's Status Banner
+      const box = document.getElementById("pTodayBox");
+      if (!data.todayRecord) {
+        box.innerHTML = `<div class="banner" style="background:var(--surface-2); border-color:var(--muted);"><strong>Today (${esc(data.today)}):</strong> Attendance not marked yet.</div>`;
+      } else if (data.todayRecord.status === "Present") {
+        box.innerHTML = `<div class="banner b-green"><strong>Today (${esc(data.today)}): PRESENT</strong> — Marked at ${esc(data.todayRecord.time)}</div>`;
+      } else {
+        box.innerHTML = `<div class="banner b-red"><strong>Today (${esc(data.today)}): ABSENT</strong> — Please submit Student Reason of Absent below.</div>`;
+      }
+
+      // Student Reason of Absent Box
       const pendingAbs = (data.todayRecord && data.todayRecord.status === "Absent")
         ? data.todayRecord
-        : data.history.find(h => h.status === "Absent" && !h.parentReason);
+        : data.history.find(h => h.status === "Absent" && !h.studentReason);
 
       const rBox = document.getElementById("pReasonBox");
       if (pendingAbs) {
         activeReasonDate = pendingAbs.date;
         rBox.classList.remove("hidden");
-        document.getElementById("pReasonDateText").textContent = pendingAbs.parentReason
-          ? `Reason saved for ${pendingAbs.date}: "${pendingAbs.parentReason}". You can edit it below:`
-          : `Enter reason for absence on ${pendingAbs.date}:`;
-        document.getElementById("pReasonInput").value = pendingAbs.parentReason || "";
+        document.getElementById("pReasonDateText").textContent = pendingAbs.studentReason
+          ? `Saved reason for ${pendingAbs.date}: "${pendingAbs.studentReason}". Edit below if needed:`
+          : `Enter Student Reason of Absent for ${pendingAbs.date}:`;
+        document.getElementById("pReasonInput").value = pendingAbs.studentReason || "";
       } else {
         rBox.classList.add("hidden");
       }
@@ -392,13 +568,13 @@
               <td>${esc(h.date)}</td>
               <td><span class="badge ${h.status === "Present" ? "bg-green" : "bg-red"}">${esc(h.status)}</span></td>
               <td>${esc(h.time)}</td>
-              <td>${h.parentReason ? esc(h.parentReason) : "—"}</td>
+              <td>${h.studentReason ? esc(h.studentReason) : "—"}</td>
             </tr>`).join("")
         : `<tr><td colspan="4" class="muted">No attendance records yet.</td></tr>`;
 
-      if (!silent) toast("Updated live from Master Sheet");
+      if (!silent) toast("Synced live");
     } catch (e) {
-      toast("Could not connect. Check Apps Script deployment access.");
+      toast("Connection error. Check Apps Script deployment.");
     }
   }
 
@@ -410,7 +586,17 @@
     toast("Saving reason...");
     const res = await apiPost({ action: "submitReason", name: savedParent.name, rollNo: savedParent.rollNo, date: activeReasonDate, reason });
     if (!res.ok) return toast(res.error || "Failed");
-    toast("Reason saved in Master Sheet!");
+    toast("Student Reason of Absent saved!");
+    checkParentAttendance(true);
+  }
+
+  async function saveStudentPhone() {
+    const phone = document.getElementById("pPhoneInput").value.trim();
+    if (!phone) return toast("Enter your 10-digit WhatsApp number");
+    toast("Saving WhatsApp number...");
+    const res = await apiPost({ action: "updatePhone", name: savedParent.name, rollNo: savedParent.rollNo, phone });
+    if (!res.ok) return toast(res.error || "Could not save number");
+    toast("WhatsApp number saved to Master Sheet!");
     checkParentAttendance(true);
   }
 
@@ -420,7 +606,7 @@
     document.getElementById("parentLogin").classList.remove("hidden");
   }
 
-  // ================= ADMIN LOGIC =================
+  // ================= ADMIN / PROFESSOR LOGIC =================
   async function loginAdmin() {
     const pin = document.getElementById("aPin").value.trim();
     if (!pin) return toast("Enter Admin PIN");
@@ -448,10 +634,10 @@
       adminState = data;
       document.getElementById("aDate").value = data.date;
       updateAdminUI();
-      toast("Synced");
+      toast("Synced live");
       return true;
     } catch (e) {
-      toast("Connection error. Check Apps Script deployment access.");
+      toast("Connection error. Check Apps Script deployment.");
       return false;
     }
   }
@@ -469,18 +655,67 @@
     document.getElementById("aPresent").textContent = p;
     document.getElementById("aAbsent").textContent = a;
     document.getElementById("aDefaulters").textContent = def;
+    document.getElementById("manageCount").textContent = total;
 
+    renderAbsentGroupBox(p, a);
     renderList();
     renderReport();
+    renderManage();
     renderQRs();
+  }
+
+  // --- TOP ABSENT STUDENTS LIST FOR PARENTS WHATSAPP GROUP ---
+  function renderAbsentGroupBox(presentCount, absentCount) {
+    const absentStudents = adminState.students.filter(s => {
+      const r = adminState.dayRecords[s.rollNo];
+      return r && r.status === "Absent";
+    });
+
+    const portalUrl = window.location.href.split("?")[0];
+    const titleEl = document.getElementById("absentShareTitle");
+    const previewEl = document.getElementById("absentPreview");
+    const waBtn = document.getElementById("btnShareGroupWA");
+
+    titleEl.textContent = `Absent Students List (${absentStudents.length}) — Share to Parents Group`;
+
+    if (absentStudents.length === 0) {
+      currentAbsentGroupMessage = `Daily Attendance Report (${adminState.date})\nPresent: ${presentCount} | Absent: 0\nAll marked students are present today.`;
+      previewEl.textContent = "No absent students marked for " + adminState.date + " yet.";
+      waBtn.href = `https://wa.me/?text=${encodeURIComponent(currentAbsentGroupMessage)}`;
+      return;
+    }
+
+    const lines = absentStudents.map((s, idx) => {
+      const rec = adminState.dayRecords[s.rollNo];
+      const reasonTag = rec && rec.studentReason ? ` (Reason: ${rec.studentReason})` : "";
+      return `${idx + 1}. Roll ${s.rollNo} - ${s.name}${reasonTag}`;
+    });
+
+    currentAbsentGroupMessage =
+      `*Daily Absent Students List*\n` +
+      `Date: ${adminState.date}\n` +
+      `Present: ${presentCount} | Absent: ${absentCount}\n\n` +
+      `*Absent Students (Roll No & Name):*\n` +
+      lines.join("\n") +
+      `\n\nPlease submit the Student Reason of Absent on the portal:\n${portalUrl}`;
+
+    previewEl.textContent = currentAbsentGroupMessage;
+    waBtn.href = `https://wa.me/?text=${encodeURIComponent(currentAbsentGroupMessage)}`;
+  }
+
+  function copyAbsentList() {
+    if (!currentAbsentGroupMessage) return toast("Nothing to copy yet");
+    navigator.clipboard.writeText(currentAbsentGroupMessage)
+      .then(() => toast("Absent list copied! Paste it in Parents Group."))
+      .catch(() => toast("Copy failed. Select text manually."));
   }
 
   function openAdminTab(name, btn) {
     if (name !== "scan") stopScan();
     document.querySelectorAll(".subtab").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
-    ["aTabList", "aTabScan", "aTabReport", "aTabQr"].forEach(id => document.getElementById(id).classList.add("hidden"));
-    const map = { list: "aTabList", scan: "aTabScan", report: "aTabReport", qr: "aTabQr" };
+    ["aTabList", "aTabScan", "aTabReport", "aTabManage", "aTabQr"].forEach(id => document.getElementById(id).classList.add("hidden"));
+    const map = { list: "aTabList", scan: "aTabScan", report: "aTabReport", manage: "aTabManage", qr: "aTabQr" };
     document.getElementById(map[name]).classList.remove("hidden");
   }
 
@@ -488,24 +723,26 @@
     toast(`Marking Roll ${rollNo} ${status}...`);
     const res = await apiPost({ action: "markAttendance", pin: adminPin, rollNo, status, date: adminState.date, mode: "manual" });
     if (!res.ok) return toast(res.error);
-    adminState.dayRecords[rollNo] = { status, time: res.time, parentReason: "", reasonTime: "" };
+    const existing = adminState.dayRecords[rollNo] || {};
+    adminState.dayRecords[rollNo] = { status, time: res.time, studentReason: existing.studentReason || "", reasonTime: existing.reasonTime || "" };
     updateAdminUI();
     toast(`${res.name} saved as ${status}`);
   }
 
   async function markRemainingAbsent() {
     const unmarked = adminState.students.filter(s => !adminState.dayRecords[s.rollNo]).length;
-    if (!unmarked) return toast("All students already marked");
+    if (!unmarked) return toast("All students already marked for this date");
     if (!confirm(`Mark ${unmarked} unmarked student(s) as ABSENT for ${adminState.date}?`)) return;
+    toast("Marking remaining absent...");
     const res = await apiPost({ action: "markRemainingAbsent", pin: adminPin, date: adminState.date });
     if (!res.ok) return toast(res.error);
-    toast(`${res.count} marked Absent`);
+    toast(`${res.count} student(s) marked Absent`);
     loadAdmin();
   }
 
   function renderList() {
     const q = (document.getElementById("aSearch").value || "").toLowerCase();
-    const list = adminState.students.filter(s => s.name.toLowerCase().includes(q) || s.rollNo.includes(q));
+    const list = adminState.students.filter(s => s.name.toLowerCase().includes(q) || s.rollNo.toLowerCase().includes(q));
     const url = window.location.href.split("?")[0];
 
     document.getElementById("aListBody").innerHTML = list.map(s => {
@@ -514,13 +751,17 @@
       if (rec && rec.status === "Present") badge = `<span class="badge bg-green">Present</span>`;
       if (rec && rec.status === "Absent") badge = `<span class="badge bg-red">Absent</span>`;
 
-      let extra = "—";
+      let extra = `<span class="muted">—</span>`;
       if (rec && rec.status === "Absent") {
-        const digits = String(s.parentPhone || "").replace(/\D/g, "");
+        const digits = String(s.phone || "").replace(/\D/g, "");
         const phone = digits.length === 10 ? "91" + digits : digits;
-        const msg = `Dear Parent, ${s.name} (Roll ${s.rollNo}) is ABSENT on ${adminState.date}. Please submit reason here: ${url}`;
-        const wa = phone ? `<a href="https://wa.me/${phone}?text=${encodeURIComponent(msg)}" target="_blank" class="btn btn-green btn-sm" style="text-decoration:none; display:inline-block; margin-top:4px;">WhatsApp</a>` : "";
-        extra = rec.parentReason ? `<strong>${esc(rec.parentReason)}</strong>` : `<span class="muted">No reason yet</span><br>${wa}`;
+        const msg = `Dear Student/Parent, ${s.name} (Roll ${s.rollNo}) is ABSENT on ${adminState.date}. Please submit the Student Reason of Absent here: ${url}`;
+        const wa = phone
+          ? `<a href="https://wa.me/${phone}?text=${encodeURIComponent(msg)}" target="_blank" class="btn btn-wa btn-sm" style="margin-top:4px;">WhatsApp</a>`
+          : `<span class="muted" style="font-size:0.78rem;">(No number saved by student yet)</span>`;
+        extra = rec.studentReason
+          ? `<strong>${esc(rec.studentReason)}</strong>`
+          : `<div class="muted">Awaiting reason</div>${wa}`;
       }
 
       return `
@@ -528,7 +769,7 @@
           <td>${esc(s.rollNo)}</td>
           <td><strong>${esc(s.name)}</strong></td>
           <td>${badge}</td>
-          <td>
+          <td style="white-space:nowrap;">
             <button class="btn btn-outline btn-sm" onclick="markOne('${esc(s.rollNo)}','Present')">P</button>
             <button class="btn btn-outline btn-sm" onclick="markOne('${esc(s.rollNo)}','Absent')">A</button>
           </td>
@@ -537,6 +778,7 @@
     }).join("");
   }
 
+  // --- QR SCANNER ---
   function startScan() {
     if (scanner) return;
     const msg = document.getElementById("scanMsg");
@@ -552,16 +794,16 @@
       playBeep(true);
       msg.style.background = "var(--green-bg)";
       msg.textContent = res.alreadyMarked ? `Already Present: ${res.name}` : `PRESENT SAVED: Roll ${res.rollNo} - ${res.name}`;
-      adminState.dayRecords[res.rollNo] = { status: "Present", time: res.time, parentReason: "", reasonTime: "" };
+      adminState.dayRecords[res.rollNo] = { status: "Present", time: res.time, studentReason: "", reasonTime: "" };
       updateAdminUI();
     }, () => {}).then(() => {
       document.getElementById("btnStart").classList.add("hidden");
       document.getElementById("btnStop").classList.remove("hidden");
-      msg.textContent = "Ready. Point at Student QR Card.";
+      msg.textContent = "Camera ready. Hold student QR card steady.";
     }).catch(() => {
       scanner = null;
       msg.style.background = "var(--red-bg)";
-      msg.textContent = "Allow camera permission in Chrome.";
+      msg.textContent = "Camera blocked. Allow camera permission in Chrome.";
     });
   }
 
@@ -575,32 +817,82 @@
     }).catch(() => { scanner = null; });
   }
 
+  // --- WEEKLY & MONTHLY REPORT ---
+  function setReportFilter(f) { reportFilter = f; renderReport(); }
   function renderReport() {
-    document.getElementById("aReportBody").innerHTML = adminState.analytics.map(a => `
+    let list = adminState.analytics;
+    if (reportFilter === "defaulter") list = list.filter(a => a.total > 0 && a.percentage < 75);
+    if (reportFilter === "safe") list = list.filter(a => a.total > 0 && a.percentage >= 75);
+
+    document.getElementById("aReportBody").innerHTML = list.length
+      ? list.map(a => `
+          <tr>
+            <td>${esc(a.rollNo)}</td>
+            <td><strong>${esc(a.name)}</strong></td>
+            <td>${a.weekPresent} / ${a.weekTotal}</td>
+            <td>${a.monthPresent} / ${a.monthTotal}</td>
+            <td>${a.present} / ${a.total}</td>
+            <td><span class="badge ${a.total === 0 ? "bg-gray" : (a.percentage >= 75 ? "bg-green" : "bg-red")}">${a.percentage}%</span></td>
+          </tr>`).join("")
+      : `<tr><td colspan="6" class="muted">No students match this filter.</td></tr>`;
+  }
+
+  // --- ADD / REMOVE STUDENTS ---
+  function renderManage() {
+    document.getElementById("manageBody").innerHTML = adminState.students.map(s => `
       <tr>
-        <td>${esc(a.rollNo)}</td>
-        <td><strong>${esc(a.name)}</strong></td>
-        <td>${a.weekPresent} / ${a.weekTotal}</td>
-        <td>${a.monthPresent} / ${a.monthTotal}</td>
-        <td>${a.present} / ${a.total}</td>
-        <td><span class="badge ${a.total === 0 ? "bg-gray" : (a.percentage >= 75 ? "bg-green" : "bg-red")}">${a.percentage}%</span></td>
+        <td>${esc(s.rollNo)}</td>
+        <td><strong>${esc(s.name)}</strong></td>
+        <td>${s.phone ? esc(s.phone) : '<span class="muted">Not submitted yet</span>'}</td>
+        <td><button class="btn btn-red btn-sm" onclick="removeStudent('${esc(s.rollNo)}')">Remove</button></td>
       </tr>`).join("");
   }
 
+  async function addStudent() {
+    const rollNo = document.getElementById("newRoll").value.trim();
+    const name = document.getElementById("newName").value.trim();
+    const phone = document.getElementById("newPhone").value.trim();
+    if (!rollNo || !name) return toast("Enter Roll No and Student Name");
+
+    toast("Adding student to Master Sheet...");
+    const res = await apiPost({ action: "addStudent", pin: adminPin, rollNo, name, phone });
+    if (!res.ok) return toast(res.error || "Could not add student");
+
+    document.getElementById("newRoll").value = "";
+    document.getElementById("newName").value = "";
+    document.getElementById("newPhone").value = "";
+    toast(`Added Roll ${res.rollNo} - ${res.name}`);
+    loadAdmin();
+  }
+
+  async function removeStudent(rollNo) {
+    const target = adminState.students.find(s => s.rollNo === rollNo);
+    const label = target ? `Roll ${target.rollNo} (${target.name})` : `Roll ${rollNo}`;
+    if (!confirm(`Remove ${label} from the student list?`)) return;
+
+    toast("Removing student...");
+    const res = await apiPost({ action: "removeStudent", pin: adminPin, rollNo });
+    if (!res.ok) return toast(res.error || "Could not remove student");
+    toast(`Removed ${label}`);
+    loadAdmin();
+  }
+
+  // --- PRINT QR CARDS ---
   function renderQRs() {
     document.getElementById("qrGrid").innerHTML = adminState.students.map(s => `
       <div class="qr-card">
-        <div class="muted">ATTENDANCE QR</div>
+        <div style="font-size:0.74rem; color:#64748b; font-weight:700;">ATTENDANCE QR PASS</div>
         <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(s.rollNo)}" />
-        <strong>${esc(s.name)}</strong>
-        <div class="muted">Roll No: ${esc(s.rollNo)}</div>
+        <div style="font-weight:700; font-size:0.9rem;">${esc(s.name)}</div>
+        <div style="font-size:0.78rem; color:#64748b;">Roll No: ${esc(s.rollNo)}</div>
       </div>`).join("");
   }
 
+  // --- DOWNLOAD EXCEL (.XLSX) ---
   function downloadExcel() {
     const wb = XLSX.utils.book_new();
     const s1 = adminState.analytics.map(a => ({
-      "Roll No": a.rollNo, "Student Name": a.name,
+      "Roll No": a.rollNo, "Student Name": a.name, "Student WhatsApp": a.phone,
       "This Week Present": `${a.weekPresent}/${a.weekTotal}`,
       "This Month Present": `${a.monthPresent}/${a.monthTotal}`,
       "Total Present": a.present, "Total Absent": a.absent,
@@ -609,7 +901,7 @@
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(s1), "Weekly_Monthly_Summary");
     const s2 = adminState.allLogs.map(l => ({
       "Date": l.date, "Roll No": l.rollNo, "Name": l.name,
-      "Status": l.status, "Time": l.time, "Parent Reason": l.parentReason
+      "Status": l.status, "Time": l.time, "Student Reason of Absent": l.studentReason
     }));
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(s2), "Daily_Master_Log");
     XLSX.writeFile(wb, `Master_Attendance_${adminState.date}.xlsx`);
